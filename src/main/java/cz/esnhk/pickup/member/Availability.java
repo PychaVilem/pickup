@@ -1,8 +1,7 @@
-package cz.esnhk.pickup.entity;
+package cz.esnhk.pickup.member;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
-import java.util.Set;
 
 
 @Entity

@@ -1,5 +1,8 @@
-package cz.esnhk.pickup.entity;
+package cz.esnhk.pickup.planning;
 
+import cz.esnhk.pickup.common.Location;
+import cz.esnhk.pickup.student.Student;
+import cz.esnhk.pickup.member.Member;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -14,20 +17,49 @@ public class Trip {
 
     @ManyToMany
     private List<Member> members = new ArrayList<>();
-    private LocalDateTime pickupTime;
+    private LocalDateTime startTime;
+    private LocalDateTime endTime;
 
-    @ManyToOne
-    private Location location;
+    @ManyToMany
+    private List<Location> stops = new ArrayList<>();
+
 
     @OneToMany(mappedBy = "trip")
     private List<Student> students = new ArrayList<>();
 
-    public Location getLocation() {
-        return location;
+    @ManyToOne
+    private Plan plan;
+
+    public void setStartTime(LocalDateTime startTime) {
+        this.startTime = startTime;
+    }
+
+    public void setPlan(Plan plan) {
+        this.plan = plan;
+    }
+
+    public void setEndTime(LocalDateTime endTime) {
+        this.endTime = endTime;
+    }
+
+    public LocalDateTime getStartTime() {
+        return startTime;
+    }
+
+    public LocalDateTime getEndTime() {
+        return endTime;
+    }
+
+    public Plan getPlan() {
+        return plan;
+    }
+
+    public List<Location> getStops() {
+        return stops;
     }
 
     public void setLocation(Location location) {
-        this.location = location;
+        stops.add(location);
     }
 
     public void addMember(Member member) {
@@ -40,9 +72,6 @@ public class Trip {
 
     }
 
-    public LocalDateTime getPickupTime() {
-        return pickupTime;
-    }
 
     public List<Student> getStudents() {
         return students;
@@ -64,9 +93,6 @@ public class Trip {
         this.students = students;
     }
 
-    public void setPickupTime(LocalDateTime pickupTime) {
-        this.pickupTime = pickupTime;
-    }
 
     public void setMembers(List<Member> members) {
         this.members = members;

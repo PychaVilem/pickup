@@ -1,5 +1,7 @@
-package cz.esnhk.pickup.entity;
+package cz.esnhk.pickup.member;
 
+import cz.esnhk.pickup.common.Location;
+import cz.esnhk.pickup.planning.Trip;
 import jakarta.persistence.*;
 
 import java.util.ArrayList;
@@ -16,22 +18,42 @@ public class Member {
     private String surname;
     private String notes;
     private boolean active;
-    private boolean firstPickup;
+    private int completedPickups;
     private String email;
     private String phone;
     private String bankNumber;
+
     @OneToMany(mappedBy = "member")
     private List<Availability> availabilities = new ArrayList<>();
+
     @ManyToMany(mappedBy = "members")
     private List<Trip> trips = new ArrayList<>();
+
     private int capacity;
+
     @ManyToMany
-    private Set<Location> preferedLocation = new HashSet<>();
+    private Set<Location> preferredLocation = new HashSet<>();
 
     protected Member() {}
 
     public Long getId() {
         return id;
+    }
+
+    public void setCompletedPickups(int completedPickups) {
+        this.completedPickups = completedPickups;
+    }
+
+    public void setPreferredLocation(Set<Location> preferredLocation) {
+        this.preferredLocation = preferredLocation;
+    }
+
+    public int getCompletedPickups() {
+        return completedPickups;
+    }
+
+    public Set<Location> getPreferredLocation() {
+        return preferredLocation;
     }
 
     public String getName() {
@@ -48,10 +70,6 @@ public class Member {
 
     public boolean isActive() {
         return active;
-    }
-
-    public boolean isFirstPickup() {
-        return firstPickup;
     }
 
     public String getEmail() {
@@ -96,10 +114,6 @@ public class Member {
 
     public void setActive(boolean active) {
         this.active = active;
-    }
-
-    public void setFirstPickup(boolean firstPickup) {
-        this.firstPickup = firstPickup;
     }
 
     public void setEmail(String email) {

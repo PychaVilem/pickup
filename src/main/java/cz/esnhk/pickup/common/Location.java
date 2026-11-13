@@ -1,4 +1,4 @@
-package cz.esnhk.pickup.entity;
+package cz.esnhk.pickup.common;
 import jakarta.persistence.*;
 
 
@@ -11,7 +11,9 @@ public class Location {
     private String address;
     private String city;
     private String description;
-    private int tripDurationMinutes;
+
+    @Enumerated(EnumType.STRING)
+    private Region region;
 
     public Location(String name, String address, String city, String description) {
         this.name = name;
@@ -19,6 +21,7 @@ public class Location {
         this.city = city;
         this.description = description;
     }
+
     protected Location() {}
 
     public String getName() {

@@ -1,8 +1,9 @@
-package cz.esnhk.pickup.entity;
+package cz.esnhk.pickup.student;
 
+import cz.esnhk.pickup.common.Location;
+import cz.esnhk.pickup.planning.Trip;
 import jakarta.persistence.*;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Entity
@@ -19,8 +20,17 @@ public class Student {
     private String department;
     private LocalDateTime arrivalDateTime;
     private String flightNumber;
+
     @ManyToOne
     private Trip trip;
+
+    @ManyToOne
+    private Location location;
+
+    private String accommodation;
+
+    @Enumerated(EnumType.STRING)
+    private StudentStatus status;
 
     protected Student() {
     }
