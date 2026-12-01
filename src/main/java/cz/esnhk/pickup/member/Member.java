@@ -34,6 +34,20 @@ public class Member {
     @ManyToMany
     private Set<Location> preferredLocation = new HashSet<>();
 
+    public Member(String name, String surname, String notes, boolean active, int completedPickups, String email, String phone, String bankNumber,int capacity) {
+        this.name = name;
+        this.surname = surname;
+        this.notes = notes;
+        this.active = active;
+        this.completedPickups = completedPickups;
+        this.email = email;
+        this.phone = phone;
+        this.bankNumber = bankNumber;
+        this.capacity = capacity;
+
+    }
+
+
     protected Member() {}
 
     public Long getId() {

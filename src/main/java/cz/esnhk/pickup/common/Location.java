@@ -15,11 +15,12 @@ public class Location {
     @Enumerated(EnumType.STRING)
     private Region region;
 
-    public Location(String name, String address, String city, String description) {
+    public Location(String name, String address, String city, String description, Region region) {
         this.name = name;
         this.address = address;
         this.city = city;
         this.description = description;
+        this.region = region;
     }
 
     protected Location() {}

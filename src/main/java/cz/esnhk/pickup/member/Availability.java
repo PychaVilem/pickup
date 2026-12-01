@@ -19,7 +19,11 @@ public class Availability {
 
     private String note;
 
-    public Availability(Member member, LocalDateTime from, LocalDateTime to, String note) {
+    public Availability(Member member, LocalDateTime availabilityFrom, LocalDateTime availabilityTo, String note) {
+        this.member = member;
+        this.availabilityFrom = availabilityFrom;
+        this.availabilityTo = availabilityTo;
+        this.note = note;
     }
 
     protected Availability() {}
